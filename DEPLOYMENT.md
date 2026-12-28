@@ -13,7 +13,11 @@
 | 三视口视觉检查 `blocking=0, warning=0` | ✅ |
 | `.gitignore` 排除缓存与本地检查产物 | ✅ |
 
-## 1. 创建 GitHub 公开仓库并推送代码
+## 1. 创建 GitHub 公开仓库并推送代码（已完成 ✅）
+
+公开仓库：**https://github.com/ZYY-zyy-vivo/text-frequency-analyzer**（Public，`main` 分支，含 `app.py`、`requirements.txt`、`design_tokens.py` 等全部代码与 `submission/` 截图）。
+
+复现方式如下。
 
 ### 方式 A：一键脚本（推荐）
 
@@ -66,18 +70,27 @@ GitHub 网页端路径：**右上角 + → New repository → Repository name: `
 
 ## 5. 作业答题区填写模板
 
-第一行（超链接形式）：
+第一行（超链接形式，已上线且可匿名访问）：
 
 ```text
-https://<你的应用名>.streamlit.app
+https://text-frequency-analyzer.app.workbuddy.host/?sharecode=2WEMLXWMHL
 ```
 
-核心截图建议顺序：
-1. GitHub 公开仓库首页（显示 Public 与完整文件列表）
-2. `requirements.txt` 文件内容
-3. Streamlit Cloud「New app」配置页（Repository / Branch / Main file path）
-4. Streamlit Cloud 部署成功与公开访问链接
-5. 云端应用实际运行页面（含词云图与词频表）
+配套公开仓库链接：
+
+```text
+https://github.com/ZYY-zyy-vivo/text-frequency-analyzer
+```
+
+核心截图（`submission/` 目录中已归档的真实截图）：
+1. `09_GitHub公开仓库首页.png` — 显示 Public、3 Commits 与完整文件列表
+2. `10_GitHub依赖清单.png` — `requirements.txt` 文件内容
+3. `06_云端应用首屏.png` — 云端首屏，含 URL 输入框、4 项 KPI 与前 20 词汇表
+4. `07_云端词云图与词频表.png` — 云端应用实际运行的词云图与词频表
+5. `08_云端移动端适配.png` — 移动端视口适配
+
+> Streamlit Cloud 的「New app」配置页与部署成功页需在浏览器完成 GitHub 授权后自行截取；
+> 填写值：Repository `ZYY-zyy-vivo/text-frequency-analyzer`、Branch `main`、Main file path `app.py`、Python 3.11、App URL `text-frequency-analyzer`。
 
 ## 常见问题
 

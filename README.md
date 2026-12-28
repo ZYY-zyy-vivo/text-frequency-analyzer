@@ -42,12 +42,23 @@ python -m streamlit run app.py --server.port 8501
 
 浏览器打开 `http://127.0.0.1:8501` 即可使用。
 
+## 在线访问
+
+| 项目 | 地址 |
+| --- | --- |
+| GitHub 公开仓库 | https://github.com/ZYY-zyy-vivo/text-frequency-analyzer |
+| 已上线的公开应用 | https://text-frequency-analyzer.app.workbuddy.host/?sharecode=2WEMLXWMHL |
+
+云端应用已验证：默认 URL 采集、4 项 KPI、前 20 词汇表、9 种图型（含词云图）与移动端适配均正常。真实运行截图见 [`submission/`](submission/) 中 `06`–`10` 号图片。
+
 ## Streamlit Cloud 部署
 
-1. Fork / 导入本公开仓库到 GitHub
-2. 登录 [Streamlit Cloud](https://share.streamlit.io) → **New app**
-3. 选择仓库、分支 `main`、主文件 `app.py`
-4. 点击 **Deploy**，等待构建完成后获得公开访问链接
+1. 公开仓库已就绪：`ZYY-zyy-vivo/text-frequency-analyzer`（`main` 分支）
+2. 登录 [Streamlit Cloud](https://share.streamlit.io)（Sign in with GitHub，首次需授权 Streamlit）
+3. **New app** 填写：Repository `ZYY-zyy-vivo/text-frequency-analyzer`、Branch `main`、Main file path `app.py`、Python 3.11、App URL `text-frequency-analyzer`
+4. 点击 **Deploy**，等待 1–3 分钟即可获得 `https://text-frequency-analyzer.streamlit.app`
+
+> 注：Streamlit Cloud 的 GitHub 授权需在浏览器完成，无法通过脚本代登录。
 
 ## 使用说明
 
