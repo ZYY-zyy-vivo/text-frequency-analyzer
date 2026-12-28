@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Streamlit / 本地配置
+.streamlit/secrets.toml
+
+# 视觉检查与本地验证产物
+.design-check/
+*.miora
+
+# 项目内部工作日志（不对外公开）
+.workbuddy/memory/
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

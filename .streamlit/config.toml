@@ -1,0 +1,12 @@
+# Streamlit 主题 — 与 design-tokens.css / design_tokens.py 严格同步
+# 规范依据：DESIGN.md §10.2
+
+[theme]
+primaryColor = "#1677FF"
+backgroundColor = "#F5F5F5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1F1F1F"
+font = "sans serif"
+
+[server]
+headless = true

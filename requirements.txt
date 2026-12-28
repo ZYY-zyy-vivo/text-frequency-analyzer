@@ -1,0 +1,18 @@
+# Streamlit Cloud 部署依赖清单
+# Python 版本要求：3.10 - 3.12（Streamlit Cloud 默认 3.11）
+# 安装命令：pip install -r requirements.txt
+
+# Web 应用框架（>=1.59 提供 st.iframe，1.65+ 提供 alt 参数；与本地 1.69.0 验证一致）
+streamlit>=1.59,<2
+
+# 可视化图表库（pyecharts 2.x 生成 ECharts 图表）
+pyecharts>=2.0,<3
+
+# 中文分词
+jieba>=0.42,<1
+
+# HTML 正文解析
+beautifulsoup4>=4.12,<5
+
+# HTTP 请求（抓取文章 URL 与内联 ECharts 脚本）
+requests>=2.31,<3

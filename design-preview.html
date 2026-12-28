@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!--
+  design-preview.html — 当前 Streamlit 词频分析页面的 Token 合规渲染验证页
+  依据：DESIGN.md + design-tokens.css
+  用途：三视口真实截图 + Token/对齐/留白/层级/移动端自动检查
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>文章 URL 文本采集与词频可视化分析 — Design Preview</title>
+  <link rel="stylesheet" href="design-tokens.css" />
+</head>
+<body>
+<div class="ds-app">
+
+  <!-- 侧边栏：图表与筛选设置（<992px 折叠为顶部抽屉，遵循渐进式披露） -->
+  <details class="ds-sidebar" id="sidebar">
+    <summary class="ds-mobile-summary">⚙️ 图表与筛选设置</summary>
+    <div class="ds-sidebar-body">
+      <div class="ds-h3" style="margin-bottom: var(--space-0);">⚙️ 图表与筛选设置</div>
+      <label style="font-size: var(--font-size-body); line-height: var(--line-height-body);" for="chart-type">选择图型（共 9 种）</label>
+      <select id="chart-type" class="ds-control">
+        <option>词云图</option>
+        <option selected>柱状图</option>
+        <option>条形图</option>
+        <option>折线图</option>
+        <option>饼图</option>
+        <option>玫瑰图</option>
+        <option>散点图</option>
+        <option>漏斗图</option>
+        <option>雷达图</option>
+      </select>
+      <div style="border-top: var(--border-width) solid var(--color-border-secondary); padding-top: var(--space-4);"></div>
+      <div class="ds-h3" style="margin-bottom: var(--space-0);">低频词过滤</div>
+      <label style="font-size: var(--font-size-sm); line-height: var(--line-height-sm); color: var(--color-text-secondary);" for="min-freq">最低词频阈值（低于该值的词将被过滤）</label>
+      <input id="min-freq" class="ds-range" type="range" min="1" max="30" value="1" />
+      <button class="ds-btn" type="button">🔄 重新抓取该 URL</button>
+    </div>
+  </details>
+
+  <!-- 主内容区 -->
+  <main class="ds-main">
+    <div class="ds-page">
+
+      <!-- 区块 1：标题与 URL 输入 -->
+      <section class="ds-section" data-section>
+        <h1 class="ds-h1" data-align-group="main-left">📊 文章 URL 文本采集与词频可视化分析</h1>
+        <p class="ds-caption" data-align-group="main-left">输入文章链接 → 采集文本 → 正则清洗 → jieba 分词 → 交互式图表展示</p>
+        <label style="display: block; margin-bottom: var(--space-2); font-size: var(--font-size-body); line-height: var(--line-height-body);" data-align-group="main-left" for="url">请输入文章 URL：</label>
+        <input id="url" class="ds-control" style="width: 100%;" data-align-group="main-left" data-check-overlap
+               value="https://docs.python.org/zh-cn/3/tutorial/introduction.html" />
+      </section>
+
+      <!-- 区块 2：关键指标（4 指标卡 = 6/24 each；手机 2×2） -->
+      <section class="ds-section" data-section>
+        <div class="ds-row">
+          <div class="ds-col ds-col-6 ds-col-kpi" data-check-overlap>
+            <div class="ds-card ds-metric">
+              <div class="ds-metric-label">抓取字符数</div>
+              <div class="ds-metric-value">12,846</div>
+            </div>
+          </div>
+          <div class="ds-col ds-col-6 ds-col-kpi" data-check-overlap>
+            <div class="ds-card ds-metric">
+              <div class="ds-metric-label">分词总数</div>
+              <div class="ds-metric-value">3,592</div>
+            </div>
+          </div>
+          <div class="ds-col ds-col-6 ds-col-kpi" data-check-overlap>
+            <div class="ds-card ds-metric">
+              <div class="ds-metric-label">不同词汇数</div>
+              <div class="ds-metric-value">1,104</div>
+            </div>
+          </div>
+          <div class="ds-col ds-col-6 ds-col-kpi" data-check-overlap>
+            <div class="ds-card ds-metric">
+              <div class="ds-metric-label">过滤后词汇数</div>
+              <div class="ds-metric-value">1,104</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 区块 3：Top20 排名表（双列 12/24；手机单列） -->
+      <section class="ds-section" data-section>
+        <h2 class="ds-h2" data-align-group="main-left">词频排名前 20 的词汇</h2>
+        <div class="ds-row">
+          <div class="ds-col ds-col-12" data-check-overlap>
+            <div class="ds-card" style="padding: var(--space-0); overflow: hidden;">
+              <table class="ds-table">
+                <thead><tr><th style="width: 24%;">排名</th><th style="width: 44%;">词汇</th><th class="num" style="width: 32%;">词频</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td>python</td><td class="num">186</td></tr>
+                  <tr><td class="num">2</td><td>字符串</td><td class="num">94</td></tr>
+                  <tr><td class="num">3</td><td>使用</td><td class="num">78</td></tr>
+                  <tr><td class="num">4</td><td>可以</td><td class="num">71</td></tr>
+                  <tr><td class="num">5</td><td>列表</td><td class="num">63</td></tr>
+                  <tr><td class="num">6</td><td>示例</td><td class="num">58</td></tr>
+                  <tr><td class="num">7</td><td>函数</td><td class="num">52</td></tr>
+                  <tr><td class="num">8</td><td>输入</td><td class="num">49</td></tr>
+                  <tr><td class="num">9</td><td>输出</td><td class="num">45</td></tr>
+                  <tr><td class="num">10</td><td>变量</td><td class="num">41</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ds-col ds-col-12" data-check-overlap>
+            <div class="ds-card" style="padding: var(--space-0); overflow: hidden;">
+              <table class="ds-table">
+                <thead><tr><th style="width: 24%;">排名</th><th style="width: 44%;">词汇</th><th class="num" style="width: 32%;">词频</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">11</td><td>数字</td><td class="num">38</td></tr>
+                  <tr><td class="num">12</td><td>print</td><td class="num">36</td></tr>
+                  <tr><td class="num">13</td><td>注释</td><td class="num">34</td></tr>
+                  <tr><td class="num">14</td><td>语句</td><td class="num">32</td></tr>
+                  <tr><td class="num">15</td><td>结果</td><td class="num">30</td></tr>
+                  <tr><td class="num">16</td><td>方法</td><td class="num">29</td></tr>
+                  <tr><td class="num">17</td><td> operator</td><td class="num">27</td></tr>
+                  <tr><td class="num">18</td><td>if</td><td class="num">26</td></tr>
+                  <tr><td class="num">19</td><td>循环</td><td class="num">25</td></tr>
+                  <tr><td class="num">20</td><td>定义</td><td class="num">24</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 区块 4：主图表（容器与内部高度由同一 Token 控制） -->
+      <section class="ds-section" data-section>
+        <h2 class="ds-h2" data-align-group="main-left">当前图型：柱状图</h2>
+        <div class="ds-chart-frame" data-align-group="main-left" data-check-overlap data-chart-frame>
+          <div data-chart-inner style="width: 100%; height: 100%; background: var(--color-bg-container);">
+            <svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" width="100%" height="100%" role="img" aria-label="词频柱状图">
+              <text x="500" y="32" text-anchor="middle" font-size="16" font-weight="600" fill="#1F1F1F" font-family="sans-serif">词频柱状图</text>
+              <line x1="60" y1="340" x2="960" y2="340" stroke="#D9D9D9" stroke-width="1" />
+              <line x1="60" y1="270" x2="960" y2="270" stroke="#F0F0F0" stroke-width="1" />
+              <line x1="60" y1="200" x2="960" y2="200" stroke="#F0F0F0" stroke-width="1" />
+              <line x1="60" y1="130" x2="960" y2="130" stroke="#F0F0F0" stroke-width="1" />
+              <rect x="82"  y="110" width="62" height="230" fill="#1677FF" rx="4" />
+              <rect x="170" y="220" width="62" height="120" fill="#52C41A" rx="4" />
+              <rect x="258" y="240" width="62" height="100" fill="#FAAD14" rx="4" />
+              <rect x="346" y="250" width="62" height="90"  fill="#FF4D4F" rx="4" />
+              <rect x="434" y="260" width="62" height="80"  fill="#722ED1" rx="4" />
+              <rect x="522" y="270" width="62" height="70"  fill="#13C2C2" rx="4" />
+              <rect x="610" y="278" width="62" height="62"  fill="#EB2F96" rx="4" />
+              <rect x="698" y="285" width="62" height="55"  fill="#FA8C16" rx="4" />
+              <rect x="786" y="290" width="62" height="50"  fill="#2F54EB" rx="4" />
+              <rect x="874" y="295" width="62" height="45"  fill="#A0D911" rx="4" />
+              <g font-size="12" fill="#8C8C8C" font-family="sans-serif" text-anchor="middle">
+                <text x="113" y="362">python</text><text x="201" y="362">字符串</text>
+                <text x="289" y="362">使用</text><text x="377" y="362">可以</text>
+                <text x="465" y="362">列表</text><text x="553" y="362">示例</text>
+                <text x="641" y="362">函数</text><text x="729" y="362">输入</text>
+                <text x="817" y="362">输出</text><text x="905" y="362">变量</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 区块 5：渐进式披露的正文 -->
+      <section class="ds-section" data-section>
+        <details data-align-group="main-left" data-check-overlap>
+          <summary class="ds-control" style="cursor: pointer;">查看抓取到的正文文本</summary>
+          <div style="padding-top: var(--space-4);">
+            <textarea class="ds-control" style="width: 100%; height: var(--textarea-height); padding: var(--space-3); resize: vertical;" readonly>Python 教程简介：在本教程中，你将学习 Python 编程语言的基础知识……
+字符串可以使用单引号或双引号表示，列表是有序的集合，函数通过 def 定义……
+（此处为示例正文，实际页面展示抓取到的原文前 10000 字符）</textarea>
+          </div>
+        </details>
+      </section>
+
+    </div>
+  </main>
+</div>
+<script>
+  // 桌面默认展开侧边栏；<992px 默认折叠，主内容优先可见
+  const sidebar = document.getElementById('sidebar');
+  function syncSidebar() { sidebar.open = window.innerWidth >= 992; }
+  syncSidebar();
+  window.addEventListener('resize', syncSidebar);
+</script>
+</body>
+</html>
